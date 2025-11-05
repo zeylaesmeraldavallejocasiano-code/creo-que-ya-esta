@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitZey - Jóvenes Saludables</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #00b09b, #96c93d);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* --- LOGIN --- */
+  #login {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+    width: 380px;
+    text-align: center;
+    transition: 0.4s;
+  }
+
+  #login:hover {
+    transform: scale(1.03);
+  }
+
+  #login img {
+    width: 120px;
+    margin-bottom: 15px;
+  }
+
+  h1 {
+    color: #2b6cb0;
+    margin-bottom: 20px;
+  }
+
+  input {
+    width: 90%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    margin: 10px 0;
+    font-size: 15px;
+  }
+
+  button {
+    background: linear-gradient(90deg, #ff7e5f, #feb47b);
+    border: none;
+    color: white;
+    font-weight: bold;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: linear-gradient(90deg, #f85032, #e73827);
+    transform: scale(1.05);
+  }
+
+  /* --- CONTENEDOR --- */
+  .contenedor {
+    display: none;
+    width: 90%;
+    height: 90vh;
+    border-radius: 20px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.3);
+    display: flex;
+  }
+
+  .menu {
+    width: 250px;
+    background: linear-gradient(180deg, #2f855a, #2b6cb0);
+    color: white;
+    padding-top: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .menu button {
+    background: none;
+    border: none;
+    color: white;
+    width: 200px;
+    text-align: left;
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+
+  .menu button img {
+    width: 20px;
+    margin-right: 10px;
+  }
+
+  .menu button:hover {
+    background: rgba(255,255,255,0.2);
+    border-radius: 8px;
+  }
+
+  .contenido {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+    background: linear-gradient(to right, #fff, #f0f9ff);
+  }
+
+  .contenido img {
+    border-radius: 10px;
+    width: 100%;
+    margin-bottom: 15px;
+  }
+
+  label {
+    font-weight: bold;
+    color: #333;
+  }
+
+  textarea, select, input[type="number"], input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+
+  /* Calendario */
+  #calendario input {
+    width: auto;
+    margin-top: 10px;
+  }
+
+  /* Cámara */
+  video, canvas {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
+  .mensaje {
+    background: linear-gradient(90deg, #f6d365, #fda085);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <img src="https://cdn-icons-png.flaticon.com/512/706/706830.png">
+  <h1>Bienvenida, FitZey</h1>
+  <input type="text" id="usuario" placeholder="Usuario">
+  <input type="password" id="password" placeholder="Contraseña">
+  <button onclick="login()">Entrar</button>
+</div>
+
+<!-- SISTEMA -->
+<div class="contenedor" id="sistema">
+  <!-- Menú -->
+  <div class="menu">
+    <h2>Menú</h2>
+    <button onclick="mostrar('principal')"><img src="https://cdn-icons-png.flaticon.com/512/1946/1946436.png">Inicio</button>
+    <button onclick="mostrar('procesos')"><img src="https://cdn-icons-png.flaticon.com/512/1828/1828673.png">Procesos</button>
+    <button onclick="mostrar('ejercicios')"><img src="https://cdn-icons-png.flaticon.com/512/2965/2965567.png">Ejercicios</button>
+    <button onclick="mostrar('calendario')"><img src="https://cdn-icons-png.flaticon.com/512/747/747310.png">Calendario</button>
+    <button onclick="cerrarSesion()"><img src="https://cdn-icons-png.flaticon.com/512/1828/1828490.png">Salir</button>
+  </div>
+
+  <!-- Contenido -->
+  <div class="contenido">
+    <!-- Inicio -->
+    <div id="principal">
+      <h1>Jóvenes Saludables, Mentes Brillantes 🌿</h1>
+      <img src="https://img.freepik.com/free-photo/healthy-lifestyle-woman-exercising_23-2148205041.jpg">
+      <div class="mensaje" id="mensajeMotivacional"></div>
+      <label>Alimentos consumidos:</label>
+      <textarea id="alimentos"></textarea>
+      <label>Horas de sueño:</label>
+      <input type="number" id="descanso">
+      <label>Calorías consumidas:</label>
+      <input type="number" id="calorias">
+      <label>Ejercicio realizado:</label>
+      <input type="text" id="ejercicio">
+      <button onclick="guardar()">Guardar Registro</button>
+    </div>
+
+    <!-- Procesos -->
+    <div id="procesos" style="display:none;">
+      <h1>Mis Procesos 🔄</h1>
+      <video id="video" autoplay></video>
+      <canvas id="canvas" style="display:none;"></canvas>
+      <button onclick="tomarFoto()">Tomar Foto del Progreso 📸</button>
+      <div id="fotos"></div>
+    </div>
+
+    <!-- Ejercicios -->
+    <div id="ejercicios" style="display:none;">
+      <h1>Ejercicios Personalizados 💪</h1>
+      <label>Peso (kg):</label>
+      <input type="number" id="peso">
+      <label>Altura (cm):</label>
+      <input type="number" id="altura">
+      <label>Meta:</label>
+      <select id="meta">
+        <option>Bajar de peso</option>
+        <option>Definir el cuerpo</option>
+        <option>Subir masa muscular</option>
+      </select>
+      <label>Duración de la meta (semanas):</label>
+      <input type="number" id="duracion">
+      <button onclick="generarEjercicios()">Generar Rutina</button>
+      <div id="rutina"></div>
+    </div>
+
+    <!-- Calendario -->
+    <div id="calendario" style="display:none;">
+      <h1>Calendario de Entrenamiento 📅</h1>
+      <input type="date" id="fechaEjercicio">
+      <button onclick="registrarDia()">Registrar Día</button>
+      <ul id="listaDias"></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  const frases = [
+    "¡Sigue adelante, Zeyla! 💚",
+    "Cada día más fuerte 💪",
+    "Tu constancia marcará la diferencia 🌟",
+    "¡Hoy es un gran día para mejorar! 🌈"
+  ];
+
+  function login() {
+    const usuario = document.getElementById("usuario").value;
+    const pass = document.getElementById("password").value;
+    if(usuario === "zeyla" && pass === "12345") {
+      document.getElementById("login").style.display = "none";
+      document.getElementById("sistema").style.display = "flex";
+      document.getElementById("mensajeMotivacional").innerText =
+        frases[Math.floor(Math.random()*frases.length)];
+      iniciarCamara();
+    } else {
+      alert("Usuario o contraseña incorrectos ❌");
+    }
+  }
+
+  function mostrar(id) {
+    document.querySelectorAll('.contenido > div').forEach(div => div.style.display='none');
+    document.getElementById(id).style.display = 'block';
+  }
+
+  function cerrarSesion(){
+    document.getElementById("sistema").style.display = "none";
+    document.getElementById("login").style.display = "block";
+  }
+
+  function guardar(){
+    alert("✅ Registro guardado correctamente");
+  }
+
+  // 📸 Cámara
+  function iniciarCamara(){
+    const video = document.getElementById('video');
+    if(navigator.mediaDevices.getUserMedia){
+      navigator.mediaDevices.getUserMedia({video:true})
+        .then(stream => video.srcObject = stream)
+        .catch(err => console.log(err));
+    }
+  }
+
+  function tomarFoto(){
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const fotos = document.getElementById('fotos');
+    const ctx = canvas.getContext('2d');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    ctx.drawImage(video,0,0);
+    const img = document.createElement('img');
+    img.src = canvas.toDataURL('image/png');
+    img.style.width = '150px';
+    img.style.margin = '10px';
+    fotos.appendChild(img);
+  }
+
+  // 💪 Ejercicios personalizados
+  function generarEjercicios(){
+    const peso = parseFloat(document.getElementById("peso").value);
+    const altura = parseFloat(document.getElementById("altura").value);
+    const meta = document.getElementById("meta").value;
+    const duracion = document.getElementById("duracion").value;
+    let rutina = "";
+
+    if(meta === "Bajar de peso"){
+      rutina = "Cardio (30 min), Abdominales, Jumping jacks, Caminata rápida, Sentadillas ligeras.";
+    } else if(meta === "Definir el cuerpo"){
+      rutina = "Flexiones, Plancha, Abdominales, Burpees, Pesas moderadas.";
+    } else {
+      rutina = "Pesas, Press de banca, Sentadillas con peso, Dominadas, Alimentación rica en proteínas.";
+    }
+
+    document.getElementById("rutina").innerHTML = `
+      <h3>Tu rutina para ${duracion} semanas:</h3>
+      <p>${rutina}</p>
+      <img src="https://img.freepik.com/free-photo/athlete-doing-exercise-gym_23-2148237744.jpg">
+    `;
+  }
+
+  // 📅 Calendario
+  function registrarDia(){
+    const fecha = document.getElementById("fechaEjercicio").value;
+    if(fecha){
+      const li = document.createElement("li");
+      li.innerText = "Ejercicio realizado el " + fecha;
+      document.getElementById("listaDias").appendChild(li);
+    }
+  }
+</script>
+
+</body>
+</html>
